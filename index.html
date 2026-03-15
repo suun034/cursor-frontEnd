@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cursor – The AI Code Editor</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<header class="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <!-- Cursor cube logo -->
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="28" height="28" rx="6" fill="#1a1a1a"/>
+        <path d="M14 5L22 9.5V18.5L14 23L6 18.5V9.5L14 5Z" fill="none" stroke="white" stroke-width="1.2"/>
+        <path d="M14 5L14 23" stroke="white" stroke-width="1.2" opacity="0.5"/>
+        <path d="M6 9.5L22 9.5" stroke="white" stroke-width="1.2" opacity="0.5"/>
+        <path d="M14 5L22 9.5L14 14L6 9.5L14 5Z" fill="white" opacity="0.15"/>
+        <path d="M14 14L22 9.5V18.5L14 23V14Z" fill="white" opacity="0.08"/>
+        <!-- cursor arrow -->
+        <path d="M11 13L11 19L13 17L14.5 20L16 19.5L14.5 16.5L17 16.5L11 13Z" fill="white" opacity="0.9"/>
+      </svg>
+      <span class="logo-text">Cursor</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#">Features</a>
+      <a href="#">Pricing</a>
+      <a href="#">Blog</a>
+      <a href="#">Docs</a>
+      <a href="#">Forum</a>
+      <a href="#">Careers</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="#" class="btn-sign-in">Sign in</a>
+      <a href="#" class="btn-download">Download</a>
+    </div>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Introducing Cursor Tab — your AI coding partner
+    </div>
+    <h1 class="hero-title">The AI Code Editor</h1>
+    <p class="hero-desc">
+      Built to make you extraordinarily productive,<br/>
+      Cursor is the best way to code with AI.
+    </p>
+    <div class="hero-actions">
+      <a href="#" class="btn-cta-primary">Download for free</a>
+      <a href="#" class="btn-cta-ghost">Learn more →</a>
+    </div>
+
+    <!-- Product screenshot mockup -->
+    <div class="hero-screenshot">
+      <div class="screenshot-chrome">
+        <div class="chrome-bar">
+          <div class="chrome-dots">
+            <div class="cdot red"></div>
+            <div class="cdot yellow"></div>
+            <div class="cdot green"></div>
+          </div>
+          <div class="chrome-title">editor.tsx — cursor</div>
+          <div style="width:52px"></div>
+        </div>
+        <div class="screenshot-body">
+          <!-- Editor layout -->
+          <div class="editor-sidebar">
+            <div class="sidebar-icons">
+              <div class="sicon active">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
+              </div>
+              <div class="sicon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </div>
+              <div class="sicon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+              </div>
+              <div class="sicon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>
+              </div>
+            </div>
+            <div class="file-tree">
+              <div class="ftree-item">src/</div>
+              <div class="ftree-item indent">components/</div>
+              <div class="ftree-item indent2 active-file">Editor.tsx</div>
+              <div class="ftree-item indent2">Sidebar.tsx</div>
+              <div class="ftree-item indent2">Terminal.tsx</div>
+              <div class="ftree-item indent">hooks/</div>
+              <div class="ftree-item indent2">useAI.ts</div>
+              <div class="ftree-item indent2">useEditor.ts</div>
+              <div class="ftree-item indent">utils/</div>
+              <div class="ftree-item indent2">parser.ts</div>
+            </div>
+          </div>
+
+          <!-- Code area -->
+          <div class="editor-code">
+            <div class="code-tabs">
+              <div class="code-tab active">Editor.tsx</div>
+              <div class="code-tab">useAI.ts</div>
+              <div class="code-tab">parser.ts</div>
+            </div>
+            <div class="code-content">
+              <pre class="code-pre"><span class="c-kw">import</span> <span class="c-var">React</span>, { <span class="c-fn">useState</span>, <span class="c-fn">useEffect</span> } <span class="c-kw">from</span> <span class="c-str">'react'</span>;
+<span class="c-kw">import</span> { <span class="c-var">useAI</span> } <span class="c-kw">from</span> <span class="c-str">'../hooks/useAI'</span>;
+
+<span class="c-kw">interface</span> <span class="c-type">EditorProps</span> {
+  <span class="c-prop">filename</span>: <span class="c-type">string</span>;
+  <span class="c-prop">content</span>: <span class="c-type">string</span>;
+  <span class="c-prop">onSave</span>: (<span class="c-var">value</span>: <span class="c-type">string</span>) =&gt; <span class="c-type">void</span>;
+}
+
+<span class="c-kw">export const</span> <span class="c-fn">Editor</span> = ({ <span class="c-var">filename</span>, <span class="c-var">content</span>, <span class="c-var">onSave</span> }: <span class="c-type">EditorProps</span>) =&gt; {
+  <span class="c-kw">const</span> [<span class="c-var">value</span>, <span class="c-fn">setValue</span>] = <span class="c-fn">useState</span>(<span class="c-var">content</span>);
+  <span class="c-kw">const</span> { <span class="c-var">suggestion</span>, <span class="c-fn">getSuggestion</span> } = <span class="c-fn">useAI</span>();
+
+  <span class="ai-suggestion">  // ✦ AI suggests: handle Cmd+K to open AI panel
+  const handleKeyDown = (e: KeyboardEvent) =&gt; {
+    if (e.metaKey &amp;&amp; e.key === 'k') openAIPanel();
+  };</span>
+
+  <span class="c-fn">useEffect</span>(() =&gt; {
+    <span class="c-fn">getSuggestion</span>(<span class="c-var">value</span>);
+  }, [<span class="c-var">value</span>]);
+</pre>
+            </div>
+
+            <!-- AI panel overlay -->
+            <div class="ai-panel">
+              <div class="ai-panel-header">
+                <span class="ai-icon">✦</span>
+                <span>Cursor AI</span>
+                <kbd>⌘K</kbd>
+              </div>
+              <div class="ai-panel-body">
+                <div class="ai-input-row">
+                  <span class="ai-prompt-text">Refactor this to use a custom hook</span>
+                  <button class="ai-submit">⏎</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: AI Chat panel -->
+          <div class="editor-chat">
+            <div class="chat-header">
+              <span class="chat-title">Chat</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </div>
+            <div class="chat-messages">
+              <div class="chat-msg user-msg">How do I make this component re-render only when props change?</div>
+              <div class="chat-msg ai-msg">
+                <div class="ai-msg-header">
+                  <span class="ai-dot"></span> Cursor
+                </div>
+                Wrap your component with <code>React.memo()</code> to prevent unnecessary re-renders:
+                <div class="chat-code-block">
+                  <span class="c-kw">export const</span> <span class="c-fn">Editor</span> = React.memo(({<br/>
+                  &nbsp;&nbsp;filename, content, onSave<br/>
+                  }: EditorProps) =&gt; {<br/>
+                  &nbsp;&nbsp;<span class="c-com">// component body</span><br/>
+                  });
+                </div>
+              </div>
+            </div>
+            <div class="chat-input-row">
+              <input type="text" placeholder="Ask Cursor..." class="chat-input" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRUSTED BY ===== -->
+<section class="trusted-by">
+  <p class="trusted-title">Loved by engineers at</p>
+  <div class="logos-row">
+    <div class="logo-item">
+      <svg viewBox="0 0 120 28" fill="none" height="20"><text y="20" font-family="Geist, sans-serif" font-size="18" font-weight="600" fill="currentColor">OpenAI</text></svg>
+    </div>
+    <div class="logo-item">
+      <svg viewBox="0 0 120 28" fill="none" height="20"><text y="20" font-family="Geist, sans-serif" font-size="18" font-weight="600" fill="currentColor">Stripe</text></svg>
+    </div>
+    <div class="logo-item">
+      <svg viewBox="0 0 120 28" fill="none" height="20"><text y="20" font-family="Geist, sans-serif" font-size="18" font-weight="600" fill="currentColor">Shopify</text></svg>
+    </div>
+    <div class="logo-item">
+      <svg viewBox="0 0 120 28" fill="none" height="20"><text y="20" font-family="Geist, sans-serif" font-size="18" font-weight="600" fill="currentColor">Vercel</text></svg>
+    </div>
+    <div class="logo-item">
+      <svg viewBox="0 0 120 28" fill="none" height="20"><text y="20" font-family="Geist, sans-serif" font-size="18" font-weight="600" fill="currentColor">Replicate</text></svg>
+    </div>
+    <div class="logo-item">
+      <svg viewBox="0 0 120 28" fill="none" height="20"><text y="20" font-family="Geist, sans-serif" font-size="18" font-weight="600" fill="currentColor">Perplexity</text></svg>
+    </div>
+    <div class="logo-item">
+      <svg viewBox="0 0 120 28" fill="none" height="20"><text y="20" font-family="Geist, sans-serif" font-size="18" font-weight="600" fill="currentColor">a16z</text></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURE SECTIONS ===== -->
+<section class="features-section">
+
+  <!-- Feature 1: Tab -->
+  <div class="feature-row">
+    <div class="feature-text">
+      <div class="feat-label">Cursor Tab</div>
+      <h2 class="feat-title">Tab completes your next edit</h2>
+      <p class="feat-desc">Cursor predicts your next action and auto-completes multi-line edits. Just press Tab to accept—it's like having a co-pilot who reads your mind.</p>
+      <ul class="feat-bullets">
+        <li>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#e8e8e8" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          Trained on millions of real code diffs
+        </li>
+        <li>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#e8e8e8" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          Multi-line, context-aware completions
+        </li>
+        <li>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#e8e8e8" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          Smarter than Copilot—edits, not just inserts
+        </li>
+      </ul>
+    </div>
+    <div class="feature-visual">
+      <div class="feat-mockup tab-mockup">
+        <div class="fm-bar">
+          <div class="fm-dots"><div class="cdot red"></div><div class="cdot yellow"></div><div class="cdot green"></div></div>
+        </div>
+        <div class="fm-body">
+          <pre class="fm-code"><span class="c-kw">function</span> <span class="c-fn">processPayment</span>(<span class="c-var">amount</span>: <span class="c-type">number</span>) {
+  <span class="c-kw">const</span> <span class="c-var">fee</span> = <span class="c-var">amount</span> * <span class="c-num">0.029</span>;
+  <span class="tab-ghost">const total = amount + fee;
+  return stripe.charge({ amount: total });</span>
+}</pre>
+          <div class="tab-hint">
+            <span class="tab-key">Tab</span> to accept
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feature 2: CMD K -->
+  <div class="feature-row reverse">
+    <div class="feature-text">
+      <div class="feat-label">⌘ K</div>
+      <h2 class="feat-title">Edit code with natural language</h2>
+      <p class="feat-desc">Press Cmd+K to open the inline AI editor. Describe what you want—Cursor writes or modifies the code directly in your file. No copy-pasting required.</p>
+      <ul class="feat-bullets">
+        <li>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#e8e8e8" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          Generate boilerplate instantly
+        </li>
+        <li>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#e8e8e8" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          Refactor selected code inline
+        </li>
+        <li>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#e8e8e8" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          Diff view to accept or reject changes
+        </li>
+      </ul>
+    </div>
+    <div class="feature-visual">
+      <div class="feat-mockup cmdk-mockup">
+        <div class="fm-bar">
+          <div class="fm-dots"><div class="cdot red"></div><div class="cdot yellow"></div><div class="cdot green"></div></div>
+        </div>
+        <div class="fm-body">
+          <div class="cmdk-bar">
+            <span class="cmdk-icon">✦</span>
+            <span class="cmdk-text">Add error handling and retry logic</span>
+            <kbd class="cmdk-key">⏎</kbd>
+          </div>
+          <div class="diff-view">
+            <div class="diff-del"><span class="diff-sym">−</span> return fetch(url);</div>
+            <div class="diff-add"><span class="diff-sym">+</span> return fetchWithRetry(url, 3);</div>
+            <div class="diff-add"><span class="diff-sym">+</span> .catch(e =&gt; logger.error(e));</div>
+          </div>
+          <div class="diff-actions">
+            <button class="diff-accept">Accept</button>
+            <button class="diff-reject">Reject</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feature 3: Chat -->
+  <div class="feature-row">
+    <div class="feature-text">
+      <div class="feat-label">Chat</div>
+      <h2 class="feat-title">Chat with your entire codebase</h2>
+      <p class="feat-desc">Cursor indexes your project so the AI understands your full context. Ask questions about your codebase, get explanations, and request changes across files.</p>
+      <ul class="feat-bullets">
+        <li>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#e8e8e8" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          @-mention files, symbols, and docs
+        </li>
+        <li>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#e8e8e8" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          Web search built in with @web
+        </li>
+        <li>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#e8e8e8" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          Powered by GPT-4 and Claude
+        </li>
+      </ul>
+    </div>
+    <div class="feature-visual">
+      <div class="feat-mockup chat-mockup">
+        <div class="fm-bar">
+          <div class="fm-dots"><div class="cdot red"></div><div class="cdot yellow"></div><div class="cdot green"></div></div>
+          <span style="font-size:11px;color:#666;margin-left:10px;">Chat</span>
+        </div>
+        <div class="fm-chat">
+          <div class="fmc-msg user">Where is the auth token stored?</div>
+          <div class="fmc-msg ai">
+            <div class="fmc-ai-label">✦ Cursor</div>
+            The auth token is stored in <code>src/store/auth.ts</code> inside the <code>AuthSlice</code> Redux store. It's set on login and cleared on logout.
+            <div class="fmc-ref">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              src/store/auth.ts
+            </div>
+          </div>
+          <div class="fmc-msg user">@web How do I refresh JWT tokens?</div>
+          <div class="fmc-msg ai">
+            <div class="fmc-ai-label">✦ Cursor (web)</div>
+            Use a refresh endpoint: store the refresh token securely in httpOnly cookies, then call <code>/api/auth/refresh</code> when the access token expires…
+          </div>
+        </div>
+        <div class="fm-input">
+          <input type="text" placeholder="Ask or @-mention…" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ===== FEATURE CARDS ===== -->
+<section class="cards-section">
+  <div class="cards-inner">
+    <div class="cards-header">
+      <h2 class="cards-title">Everything you need to ship faster</h2>
+      <p class="cards-sub">Cursor brings the best of AI directly into your workflow—no context switching needed.</p>
+    </div>
+    <div class="cards-grid">
+      <div class="feat-card">
+        <div class="fc-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a3a3a3" stroke-width="1.5"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <h3>Agent Mode</h3>
+        <p>Let Cursor autonomously implement features across multiple files, run terminal commands, and fix its own errors.</p>
+      </div>
+      <div class="feat-card">
+        <div class="fc-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a3a3a3" stroke-width="1.5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+        </div>
+        <h3>Works with GitHub</h3>
+        <p>Pull in context from GitHub issues, PRs, and your entire codebase. Cursor understands your project history.</p>
+      </div>
+      <div class="feat-card">
+        <div class="fc-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a3a3a3" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h3>VS Code Compatible</h3>
+        <p>Built on VS Code—import your extensions, themes, and keybindings. Zero learning curve for VS Code users.</p>
+      </div>
+      <div class="feat-card">
+        <div class="fc-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a3a3a3" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Privacy Mode</h3>
+        <p>Your code never leaves your machine. Enable Privacy Mode for SOC 2 certified zero data retention.</p>
+      </div>
+      <div class="feat-card">
+        <div class="fc-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a3a3a3" stroke-width="1.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <h3>Multi-model</h3>
+        <p>Switch between GPT-4, Claude, Gemini, and local models. Use the best model for each task.</p>
+      </div>
+      <div class="feat-card">
+        <div class="fc-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a3a3a3" stroke-width="1.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        </div>
+        <h3>Codebase Context</h3>
+        <p>@codebase lets you ask natural questions about your entire project. Cursor builds a semantic index in seconds.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testimonials-section">
+  <div class="testi-inner">
+    <h2 class="testi-title">Developers love Cursor</h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"Cursor is the most transformative developer tool I've used. The Tab completions alone save me hours every week—it's like the AI finishes my thoughts."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">S</div>
+          <div>
+            <div class="testi-name">Sam Altman</div>
+            <div class="testi-role">CEO, OpenAI</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"I've tried every AI editor and Cursor is the only one that actually understands my codebase. Cmd+K is witchcraft—I describe changes and they just happen."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">A</div>
+          <div>
+            <div class="testi-name">Andrej Karpathy</div>
+            <div class="testi-role">Former Tesla AI Director</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"Switched from VS Code to Cursor and never looked back. The AI chat that understands my entire repo is exactly what I needed. Genuinely 2× faster."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">G</div>
+          <div>
+            <div class="testi-name">Greg Brockman</div>
+            <div class="testi-role">President, OpenAI</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"Cursor Tab is the feature I didn't know I needed. It doesn't just complete tokens—it predicts my next edit. That's a fundamentally different and better UX."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">K</div>
+          <div>
+            <div class="testi-name">Karri Saarinen</div>
+            <div class="testi-role">CEO, Linear</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"I've been building software for 20 years and Cursor is the biggest productivity leap since Stack Overflow. The Agent mode alone is worth the subscription."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">D</div>
+          <div>
+            <div class="testi-name">David Cramer</div>
+            <div class="testi-role">CEO, Sentry</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"Our entire engineering team at Vercel runs on Cursor. It's not a nice-to-have—it's standard issue. The codebase indexing feature changed how we onboard engineers."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">G</div>
+          <div>
+            <div class="testi-name">Guillermo Rauch</div>
+            <div class="testi-role">CEO, Vercel</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== USE CASES ===== -->
+<section class="usecases-section">
+  <div class="uc-inner">
+    <h2 class="uc-title">Built for every kind of builder</h2>
+    <div class="uc-grid">
+      <div class="uc-card">
+        <div class="uc-card-top uc-1">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <div class="uc-card-body">
+          <h3>Frontend engineers</h3>
+          <p>Build UI components, debug CSS, and write tests faster than ever. Chat with your design system.</p>
+          <a href="#" class="uc-link">Learn more →</a>
+        </div>
+      </div>
+      <div class="uc-card">
+        <div class="uc-card-top uc-2">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <div class="uc-card-body">
+          <h3>Backend engineers</h3>
+          <p>Design APIs, optimize database queries, and understand complex system architecture with AI.</p>
+          <a href="#" class="uc-link">Learn more →</a>
+        </div>
+      </div>
+      <div class="uc-card">
+        <div class="uc-card-top uc-3">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <div class="uc-card-body">
+          <h3>Indie hackers</h3>
+          <p>Go from idea to shipped product in record time. Cursor's Agent writes full features while you sleep.</p>
+          <a href="#" class="uc-link">Learn more →</a>
+        </div>
+      </div>
+      <div class="uc-card">
+        <div class="uc-card-top uc-4">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div class="uc-card-body">
+          <h3>Enterprise teams</h3>
+          <p>Onboard engineers faster, standardize patterns, and give every developer an AI pair-programmer.</p>
+          <a href="#" class="uc-link">Learn more →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CHANGELOG ===== -->
+<section class="changelog-section">
+  <div class="cl-inner">
+    <div class="cl-text">
+      <div class="feat-label">Changelog</div>
+      <h2 class="cl-title">Always getting better</h2>
+      <p class="cl-desc">We ship updates constantly. Every week brings new AI models, performance improvements, and community-requested features.</p>
+      <a href="#" class="btn-outline-sm">View full changelog →</a>
+    </div>
+    <div class="cl-list">
+      <div class="cl-item">
+        <div class="cl-date">Mar 2026</div>
+        <div class="cl-content">
+          <div class="cl-badge new">New</div>
+          <div class="cl-item-title">Cursor 2.2 — Visual Editor</div>
+          <p class="cl-item-desc">Drag-and-drop visual editor for web apps. Point at elements and describe changes in natural language.</p>
+        </div>
+      </div>
+      <div class="cl-item">
+        <div class="cl-date">Feb 2026</div>
+        <div class="cl-content">
+          <div class="cl-badge improved">Improved</div>
+          <div class="cl-item-title">Agent mode with parallel edits</div>
+          <p class="cl-item-desc">Run multiple agents simultaneously across different parts of your codebase.</p>
+        </div>
+      </div>
+      <div class="cl-item">
+        <div class="cl-date">Jan 2026</div>
+        <div class="cl-content">
+          <div class="cl-badge new">New</div>
+          <div class="cl-item-title">Cursor Tab — next edit prediction</div>
+          <p class="cl-item-desc">Predict and complete your next edit, not just the next tokens. A fundamentally smarter completion model.</p>
+        </div>
+      </div>
+      <div class="cl-item">
+        <div class="cl-date">Dec 2025</div>
+        <div class="cl-content">
+          <div class="cl-badge improved">Improved</div>
+          <div class="cl-item-title">Claude 3.5 Sonnet &amp; GPT-4o</div>
+          <p class="cl-item-desc">Updated to the latest frontier models for dramatically better code generation accuracy.</p>
+        </div>
+      </div>
+      <div class="cl-item">
+        <div class="cl-date">Nov 2025</div>
+        <div class="cl-content">
+          <div class="cl-badge fix">Fix</div>
+          <div class="cl-item-title">Faster codebase indexing</div>
+          <p class="cl-item-desc">50× faster semantic indexing for large monorepos. Million-file codebases indexed in seconds.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TEAM / ABOUT ===== -->
+<section class="about-section">
+  <div class="about-inner">
+    <div class="about-visual">
+      <div class="about-mockup">
+        <div class="about-grid-bg">
+          <div class="about-logo-large">
+            <svg width="80" height="80" viewBox="0 0 28 28" fill="none">
+              <rect width="28" height="28" rx="6" fill="#1a1a1a"/>
+              <path d="M14 3L24 8.5V19.5L14 25L4 19.5V8.5L14 3Z" fill="none" stroke="white" stroke-width="1"/>
+              <path d="M14 3L14 25" stroke="white" stroke-width="1" opacity="0.4"/>
+              <path d="M4 8.5L24 8.5" stroke="white" stroke-width="1" opacity="0.4"/>
+              <path d="M14 3L24 8.5L14 14L4 8.5L14 3Z" fill="white" opacity="0.15"/>
+              <path d="M14 14L24 8.5V19.5L14 25V14Z" fill="white" opacity="0.07"/>
+              <path d="M9 12L9 20L11.5 17.5L13.5 21.5L15.5 20.5L13.5 16.5L17 16.5L9 12Z" fill="white" opacity="0.9"/>
+            </svg>
+          </div>
+          <div class="about-stat-row">
+            <div class="about-stat">
+              <div class="stat-num">100k+</div>
+              <div class="stat-label">Weekly active devs</div>
+            </div>
+            <div class="about-stat">
+              <div class="stat-num">$29B</div>
+              <div class="stat-label">Valuation</div>
+            </div>
+            <div class="about-stat">
+              <div class="stat-num">4.9★</div>
+              <div class="stat-label">Product Hunt</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="feat-label">About Cursor</div>
+      <h2 class="about-title">We're reinventing how software is built</h2>
+      <p class="about-desc">Software creation is changing. We are a group of researchers, engineers, and technologists inventing at the edge of what's useful and possible. We have much to learn, try, and build.</p>
+      <p class="about-desc">Our mission is to make software development 10× more productive. We believe the best tools are the ones developers can't imagine living without.</p>
+      <a href="#" class="btn-cta-primary">Meet the team →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FINAL CTA ===== -->
+<section class="final-cta-section">
+  <div class="final-cta-inner">
+    <div class="cta-glow-bg"></div>
+    <h2 class="final-cta-title">
+      Start coding at the speed of thought
+    </h2>
+    <p class="final-cta-sub">Join hundreds of thousands of developers shipping faster with Cursor.</p>
+    <a href="#" class="btn-cta-primary xl">Download Cursor for free</a>
+    <p class="cta-note">Free tier available. No credit card required.</p>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="footer-logo">
+        <svg width="22" height="22" viewBox="0 0 28 28" fill="none">
+          <rect width="28" height="28" rx="6" fill="#1a1a1a"/>
+          <path d="M14 3L24 8.5V19.5L14 25L4 19.5V8.5L14 3Z" fill="none" stroke="white" stroke-width="1"/>
+          <path d="M14 3L24 8.5L14 14L4 8.5L14 3Z" fill="white" opacity="0.15"/>
+          <path d="M9 11L9 18L11.5 15.5L13 18.5L15 17.5L13.5 14.5L16 14.5L9 11Z" fill="white" opacity="0.9"/>
+        </svg>
+        <span>Cursor</span>
+      </a>
+      <p class="footer-tagline">The AI code editor built to make you extraordinarily productive.</p>
+      <div class="footer-social">
+        <a href="#" title="Twitter">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="#" title="GitHub">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        </a>
+        <a href="#" title="Discord">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057c.002.022.015.043.032.053a19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#">Features</a></li>
+          <li><a href="#">Pricing</a></li>
+          <li><a href="#">Changelog</a></li>
+          <li><a href="#">Roadmap</a></li>
+          <li><a href="#">Download</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Developers</h4>
+        <ul>
+          <li><a href="#">Documentation</a></li>
+          <li><a href="#">API Reference</a></li>
+          <li><a href="#">Extensions</a></li>
+          <li><a href="#">Integrations</a></li>
+          <li><a href="#">Status</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Forum</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Security</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 Anysphere, Inc. All rights reserved.</span>
+    <span>Made with ♥ for developers</span>
+  </div>
+</footer>
+
+</body>
+</html>
